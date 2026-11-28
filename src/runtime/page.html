@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/*__FONTS__*/
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<!-- Public website: the slides, one at a time, with a text version of each -->
+<div id="publicView" hidden>
+  <header class="pHead">
+    <p class="pTalk" id="pTalk"></p>
+    <p class="pBy" id="pBy"></p>
+  </header>
+  <main>
+    <canvas id="pub" width="1920" height="1080" role="img" aria-label="Slide" title="Tap the right side for the next slide, the left side to go back"></canvas>
+    <nav class="pNav" aria-label="Slides">
+      <button type="button" id="pBack">Back</button>
+      <button type="button" id="pNext" class="primary">Next</button>
+      <button type="button" id="pPlay">Play animation</button>
+      <span id="pCount" role="status"></span>
+      <label class="sr" for="pSel">Go to slide</label>
+      <select id="pSel"></select>
+    </nav>
+    <section class="pText" aria-live="polite">
+      <p class="sec" id="pSec"></p>
+      <h1 id="pTitle"></h1>
+      <p id="pDesc"></p>
+    </section>
+  </main>
+  <footer class="pFoot"><p>Arrow keys also work.</p></footer>
+</div>
+
+<!-- Audience window: the slides and nothing else -->
+<main id="stageView" aria-label="Slides" hidden>
+  <canvas id="aud" width="1920" height="1080" role="img" aria-label="Slides"></canvas>
+  <p id="hint">F for full screen. Arrow keys or your clicker change the slide.</p>
+</main>
+
+<!-- Speaker window -->
+<div id="speakerView" hidden>
+  <header id="top">
+    <dl class="clocks">
+      <div class="main"><dt>Elapsed</dt><dd id="elapsed">0:00</dd></div>
+      <div><dt>Pace</dt><dd id="pace">Timer not started</dd></div>
+      <div><dt>Slide</dt><dd id="slideNo">1 of 24</dd></div>
+      <div><dt>Script window</dt><dd id="slideWin">before 0:00</dd></div>
+      <div><dt>On this slide</dt><dd id="onSlide">0:00</dd></div>
+      <div><dt>Time</dt><dd id="wall">00:00</dd></div>
+    </dl>
+    <div class="tools">
+      <button type="button" id="ckToggle">Start timer</button>
+      <button type="button" id="ckReset">Reset timer</button>
+      <button type="button" id="btnSetup">Set up</button>
+      <button type="button" id="btnKeys">Keys</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="screens" aria-label="Slides">
+      <h2 class="lbl">On screen now <span id="state" class="chip st"></span></h2>
+      <canvas id="mirror" width="960" height="540" role="img" aria-label="Current slide"></canvas>
+      <p id="nextClick"></p>
+      <h2 class="lbl">Next slide</h2>
+      <canvas id="nextCv" width="640" height="360" role="img" aria-label="Next slide"></canvas>
+      <p id="nextTitle" class="small"></p>
+    </section>
+
+    <section id="notes" aria-label="Your lines for this slide" tabindex="-1">
+      <div id="notesHead">
+        <p class="sec" id="nSec"></p>
+        <h1 id="nTitle"></h1>
+        <p class="badges" id="nBadges"></p>
+        <p class="cue" id="nCue"></p>
+      </div>
+      <ol id="lines"></ol>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <div class="grp">
+      <button type="button" id="back" class="nav">Back</button>
+      <button type="button" id="next" class="nav primary">Next</button>
+      <button type="button" id="restart">Replay slide</button>
+      <button type="button" id="black" aria-pressed="false">Black screen</button>
+      <button type="button" id="btnSlides">Slides</button>
+      <button type="button" id="startOver">Start over</button>
+    </div>
+    <div class="grp opts">
+      <label class="chk" for="builds"><input type="checkbox" id="builds" checked> Wait for my click</label>
+      <label class="chk" for="guard"><input type="checkbox" id="guard" checked> Ignore early clicks</label>
+      <label class="chk" for="qa"><input type="checkbox" id="qa"> Questions mode</label>
+      <label class="chk" for="rm"><input type="checkbox" id="rm"> Reduce motion</label>
+      <label for="mode">Lines</label>
+      <select id="mode"><option value="full" selected>Full script</option><option value="first">First words</option><option value="cue">Cue only</option></select>
+      <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+      <button type="button" id="bigger" aria-label="Larger text">A+</button>
+      <button type="button" id="openAud">Open audience window</button>
+      <span id="link" class="pill" role="status">Audience window: not open</span>
+    </div>
+  </footer>
+</div>
+
+<dialog id="dlgSetup" aria-labelledby="suT">
+  <header><h2 id="suT">Set up the two windows</h2><button type="button" class="x" data-close>Close</button></header>
+  <div class="body prose">
+    <ol>
+      <li>Set your displays to <b>extend</b>, not mirror, so the projector is a second screen.</li>
+      <li>Press <b>Open audience window</b>. A second window opens with only the slides.</li>
+      <li>Drag that window onto the projector screen, click once inside it, and press <kbd>F</kbd> for full screen.</li>
+      <li>Come back to this window. Your clicker and the arrow keys work in either window.</li>
+    </ol>
+    <p id="openFail" class="warn" hidden>The browser did not let this page open a window. Open this same page in a second window yourself and add <code>#stage</code> to the end of its address. The two windows find each other.</p>
+    <p class="small">If the venue only gives you a mirrored screen, use the audience window on its own: it takes the same keys, and you keep your notes on paper or your phone.</p>
+    <h3>How the slides move</h3>
+    <p>Each slide plays its opening on its own. At the key moments it waits for you, and the lines show a <b class="chip ck">Click</b> marker at those points. When nothing is left to reveal, the next click changes the slide. Untick “Wait for my click” to let every slide play straight through at script pace.</p>
+    <h3>When a click counts</h3>
+    <p>The label above the slide says <b>Wait: animating</b> for the second or two a reveal takes, and a click in that time is ignored, so a double press never skips anything. It says <b>Ready</b> as soon as a click will count. After the last slide the deck switches to <b>Questions mode</b>: every click, forward or back, shows a whole slide at once, so you can page through quickly. “Start over” switches it off again.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgKeys" aria-labelledby="kyT">
+  <header><h2 id="kyT">Keys</h2><button type="button" class="x" data-close>Close</button></header>
+  <div class="body prose">
+    <table><tbody>
+      <tr><th><kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd></th><td>Next reveal, then next slide. Ignored while the last reveal is still animating.</td></tr>
+      <tr><th><kbd>Shift</kbd> with any of those</th><td>Go on anyway, without waiting for the animation</td></tr>
+      <tr><th><kbd>←</kbd> <kbd>↑</kbd> <kbd>Page Up</kbd></th><td>Back one slide, shown complete</td></tr>
+      <tr><th><kbd>R</kbd></th><td>Replay this slide from its start</td></tr>
+      <tr><th><kbd>B</kbd> or <kbd>.</kbd></th><td>Black screen on or off</td></tr>
+      <tr><th>number, then <kbd>Enter</kbd></th><td>Go to that slide</td></tr>
+      <tr><th><kbd>Home</kbd></th><td>Title slide</td></tr>
+      <tr><th><kbd>End</kbd></th><td>First backup slide</td></tr>
+      <tr><th><kbd>T</kbd></th><td>Start or pause the timer</td></tr>
+      <tr><th><kbd>F</kbd></th><td>Full screen for the window you are in</td></tr>
+    </tbody></table>
+    <p class="small">Backup slides come after the last slide: click on past it, or press End.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgSlides" aria-labelledby="slT">
+  <header><h2 id="slT">Slides</h2><button type="button" class="x" data-close>Close</button></header>
+  <div class="body" id="slideList"></div>
+</dialog>
+
+<div id="sr" class="sr" aria-live="polite"></div>
+<script>
+/*__DATA__*/
+/*__ENGINE__*/
+</script>
+</body>
+</html>

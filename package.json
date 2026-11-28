@@ -1,0 +1,12 @@
+{
+  "name": "modern-slide-generator",
+  "version": "0.1.0",
+  "description": "Write slides and speaker notes in Markdown, get animated slides that keep pace with what you say, with a speaker view and a public page.",
+  "private": true,
+  "bin": { "slides": "bin/slides.js" },
+  "scripts": {
+    "test": "node test/run.js && node bin/slides.js build examples/hello/deck.md && node test/browser.js examples/hello/out",
+    "example": "node bin/slides.js build examples/hello/deck.md"
+  },
+  "engines": { "node": ">=18" }
+}
