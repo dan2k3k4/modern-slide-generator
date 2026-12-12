@@ -8,6 +8,7 @@ This file tells you how to help someone make a deck with this tool. The person i
 node bin/slides.js import talk.pptx -o talk    # PowerPoint to talk/deck.md + talk/media/
 node bin/slides.js check talk/deck.md          # timing of every slide, and warnings
 node bin/slides.js build talk/deck.md          # talk/out/present.html and talk/out/public/index.html
+node bin/slides.js pdf talk/deck.md            # builds, then talk/out/slides.pdf (one page per slide, no notes; needs Playwright)
 node test/browser.js talk/out shots            # needs Playwright: runs the deck, saves each slide as a PNG in shots/
 ```
 

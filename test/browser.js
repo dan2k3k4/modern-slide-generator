@@ -27,6 +27,9 @@ const out = path.resolve(process.argv[2] || 'examples/hello/out'), shots = proce
   ok(await pub.evaluate(() => window.__stage.B.every(b => !b.rows.length && !b.cue)), 'the public page carries no notes');
   await pub.click('#pNext'); ok((await pub.textContent('#pCount')).startsWith('2 '), 'Next moves the public page on');
   ok((await pub.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, 'the public page fits a phone screen');
+  const pdf = path.join(out, 'test-slides.pdf'), pages = await require('../src/pdf.js').exportPdf(out, pdf), bytes = fs.readFileSync(pdf);
+  ok(bytes.slice(0, 5).toString() === '%PDF-' && (bytes.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length === info.length && pages === info.length, `the PDF has one page per slide (${info.length})`);
+  fs.unlinkSync(pdf);
   ok(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await browser.close(); process.exit(failed ? 1 : 0);
 })();

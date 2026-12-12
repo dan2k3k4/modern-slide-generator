@@ -16,6 +16,8 @@ Open `examples/hello/out/present.html`. That is the speaker view. Press **Open a
 
 `examples/hello/out/public/index.html` is the version for a website: the same slides, without your script.
 
+`node bin/slides.js pdf examples/hello/deck.md` also saves `examples/hello/out/slides.pdf`: every slide as it looks once all its pieces are in, one per page, without notes, for handing out after the talk. The pages are pictures, so their text cannot be selected. It needs Playwright (`npm i -D playwright && npx playwright install chromium`).
+
 ## Start from a PowerPoint file
 
 ```sh
@@ -96,7 +98,7 @@ node test/browser.js examples/hello/out   # runs a built deck in a browser; need
 ## What is not here yet
 
 - A rehearsal player that runs the talk at script pace with a voice-over
-- Export to PowerPoint or PDF
+- Export to PowerPoint
 - Fonts built into the file (the slides use the fonts on the computer; set `font:` in the theme)
 - QR codes, video and recorded demos as slide content
 - Measuring each animation to tune how long early clicks are ignored (it uses a fixed time)

@@ -331,12 +331,12 @@
     for (let k = 0; k < out.length; k++) out[k] = (d[k * 4] + d[k * 4 + 1] + d[k * 4 + 2]) / 3;
     return out;
   }
-  /* For the slide-deck export: slide i at scene time t as a 1920 x 1080 still, name cards kept, ambient motion frozen. */
-  function still(i, t) {
+  /* For the slide-deck and PDF export: slide i at scene time t as a 1920 x 1080 still, ambient motion frozen. type and q as for toDataURL. */
+  function still(i, t, type, q) {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'), mv = MV, amb = AMB; MV = 1; AMB = 0; STILL = true;
     drawScene(g, B[i], t); MV = mv; AMB = amb; STILL = false;
-    return c.toDataURL('image/png');
+    return c.toDataURL(type || 'image/png', q);
   }
   window.__stage = { get S() { return S; }, B, tAt, waiting, advance, back, jump, seen, probe, still };
 })();
