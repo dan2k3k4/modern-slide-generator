@@ -67,7 +67,8 @@ function rich(g, runs, x, y, o = {}) {
   const s = o.s || 44, lh = o.lh || s * 1.25, mw = o.mw || 1e9, words = [];
   runs.forEach(r => r.t.split(/(\s+)/).forEach(tok => { if (tok) words.push({ t: tok, b: !!r.b, sp: /^\s+$/.test(tok) }); }));
   const lines = [[]]; let lw = 0;
-  words.forEach(wd => { setFont(g, s, wd.b ? (o.bw || 800) : (o.w || 400)); wd.w = g.measureText(wd.sp ? ' ' : wd.t).width;
+  words.forEach(wd => { if (wd.sp && wd.t.includes('\n')) { const L = lines[lines.length - 1]; while (L.length && L[L.length - 1].sp) L.pop(); lines.push([]); lw = 0; return; }   // hard line break
+    setFont(g, s, wd.b ? (o.bw || 800) : (o.w || 400)); wd.w = g.measureText(wd.sp ? ' ' : wd.t).width;
     if (!wd.sp && lw + wd.w > mw && lines[lines.length - 1].length) { const L = lines[lines.length - 1]; while (L.length && L[L.length - 1].sp) L.pop(); lines.push([]); lw = 0; }
     if (wd.sp && !lines[lines.length - 1].length) return; lines[lines.length - 1].push(wd); lw += wd.w; });
   if (o.h) y += (o.h - lines.length * lh) / 2;

@@ -68,7 +68,8 @@ function parseBody(body, where) {
   const c = { title: '', subtitle: '', paragraphs: [], items: [], ordered: false, quote: null, table: null, image: null, notes: [] };
   body = body.replace(/<!--([\s\S]*?)-->/g, (_, n) => { c.notes.push(n); return ''; });
   const lines = body.split('\n'); let para = [];
-  const flush = () => { if (para.length) { c.paragraphs.push(rich(para.join(' '))); para = []; } };
+  // a line ending in a backslash is a hard line break, as in Markdown
+  const flush = () => { if (para.length) { c.paragraphs.push(rich(para.map(l => l.endsWith('\\') ? l.slice(0, -1).trimEnd() + '\n' : l + ' ').join('').trim())); para = []; } };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]; let m;
     if (!line.trim()) { flush(); continue; }
@@ -191,7 +192,7 @@ function time(slide, per) {
 function readDeck(source, opts = {}) {
   const { meta, slides } = split(source);
   if (!slides.length) throw new Error('The deck has no slides. Write at least one "# Title".');
-  const per = PACE[meta.pace] || PACE.natural;
+  const per = PACE[meta.pace] || (+meta.pace > 0 ? 60 / +meta.pace : PACE.natural);   // a name, or words a minute
   const beats = []; let clock = 0, n = 0, section = '';
   slides.forEach((s, index) => {
     const where = `Slide ${index + 1}`;

@@ -23,7 +23,7 @@ theme:
 |---|---|
 | `title`, `author`, `event`, `date` | Shown on the title slide and on the public page. |
 | `lang` | The language of the slides, for screen readers. Default `en`. |
-| `pace` | `calm` (about 120 words a minute), `natural` (150) or `fast` (190). Used where a slide has no `seconds`. |
+| `pace` | `calm` (about 120 words a minute), `natural` (150), `fast` (190), or a number of words a minute such as `130`. Used where a slide has no `seconds`. |
 | `theme` | Colours and font. Keys: `bg`, `ink`, `muted`, `accent`, `accent2`, `dark`, `dark2`, `onDark`, `mutedOnDark`, `card`, `line`, `font`. |
 
 ## Slides
@@ -60,6 +60,7 @@ kicker: The problem
 | `# Title` | The slide's title. `**bold**` words in it take the accent colour on dark slides. |
 | `## Subtitle` | A line under the title (title, section and end slides). |
 | A paragraph | Text. On a statement slide, the first paragraph is the statement. |
+| A line ending in `\` | A line break inside a paragraph, as in Markdown. |
 | `- **Lead** the rest` | A list item with a bold lead-in. `Lead: the rest` works too. |
 | `1. First` | A numbered list: numbered cards or numbered bullets. |
 | `> A quote` then `> — Who said it` | A quote slide. |
