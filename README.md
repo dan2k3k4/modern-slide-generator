@@ -109,4 +109,4 @@ The engine was written for one conference talk and then pulled out of it. The ta
 
 ## Licence
 
-None chosen yet. Until a licence file is added, nobody else has permission to reuse this code.
+MIT. See [LICENSE](LICENSE).
